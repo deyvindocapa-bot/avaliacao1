@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e9f1ff;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        input {
+            width: 70px;
+            padding: 5px;
+            margin: 5px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #resultado p {
+            background: #f4f4f4;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema Escolar</h1>
+        <p>Digite as 8 notas anuais:</p>
+
+        <div id="inputs"></div>
+
+        <button onclick="calcular()">Calcular Médias</button>
+
+        <h2>Resultados:</h2>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        // Criar campos de entrada
+        let inputsDiv = document.getElementById("inputs");
+        for (let i = 1; i <= 8; i++) {
+            inputsDiv.innerHTML += `<label>Nota ${i}:</label><input type="number" id="n${i}" step="0.1"><br>`;
+        }
+
+        function calcular() {
+            let notas = [];
+            for (let i = 1; i <= 8; i++) {
+                let valor = parseFloat(document.getElementById(`n${i}`).value);
+                if (isNaN(valor)) {
+                    alert("Preencha todas as notas corretamente!");
+                    return;
+                }
+                notas.push(valor);
+            }
+
+            let b1 = (notas[0] + notas[1]) / 2;
+            let b2 = (notas[2] + notas[3]) / 2;
+            let s1 = (b1 + b2) / 2;
+
+            let b3 = (notas[4] + notas[5]) / 2;
+            let b4 = (notas[6] + notas[7]) / 2;
+            let s2 = (b3 + b4) / 2;
+
+            let mediaFinal = (s1 + s2) / 2;
+
+            let resultado = document.getElementById("resultado");
+            resultado.innerHTML = `
+                <p>1º Bimestre: ${b1.toFixed(1)}</p>
+                <p>2º Bimestre: ${b2.toFixed(1)}</p>
+                <p>1º Semestre: ${s1.toFixed(1)}</p>
+                <p>3º Bimestre: ${b3.toFixed(1)}</p>
+                <p>4º Bimestre: ${b4.toFixed(1)}</p>
+                <p>2º Semestre: ${s2.toFixed(1)}</p>
+                <p><strong>Média Final: ${mediaFinal.toFixed(1)}</strong></p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

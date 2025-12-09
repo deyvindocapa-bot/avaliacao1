@@ -1,0 +1,109 @@
+<!-- ============================
+     ARQUIVO COMPLETO (HTML + CSS + JS)
+     ============================ -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperatura</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e6f0ff;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #resultado p {
+            background: #f1f1f1;
+            padding: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Conversor de Temperatura</h1>
+
+        <!-- Campo sem texto ao lado -->
+        <input type="number" id="celsius" placeholder="Digite a temperatura em °C" step="0.1">
+
+        <button onclick="converter()">Converter</button>
+
+        <h2>Resultados:</h2>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function converter() {
+            let c = parseFloat(document.getElementById("celsius").value);
+
+            if (isNaN(c)) {
+                alert("Digite uma temperatura válida!");
+                return;
+            }
+
+            let f = (c * 9/5) + 32;
+            let k = c + 273.15;
+
+            document.getElementById("resultado").innerHTML = `
+                <p>Temperatura em Fahrenheit: ${f.toFixed(2)} °F</p>
+                <p>Temperatura em Kelvin: ${k.toFixed(2)} K</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
+
+<!-- ============================
+     CÓDIGO JAVA
+     ============================ -->
+
+/*
+CÓDIGO JAVA PARA CONVERSÃO DE TEMPERATURA
+*/
+
+import java.util.Scanner;
+
+public class ConversorTemperatura {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite a temperatura em Celsius (°C): ");
+        double celsius = sc.n
